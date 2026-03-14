@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Flow Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📖 Study Flow Planner</h1>
+  <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+  <nav>
+    <ul class="menu">
+      <li><button onclick="showSection('planner')">Planner</button></li>
+      <li><button onclick="showSection('uploads')">Uploads</button></li>
+      <li><button onclick="showSection('downloads')">Downloads</button></li>
+      <li><button onclick="showSection('reminders')">Reminders</button></li>
+    </ul>
+  </nav>
+</header>
+  <main>
+    <!-- Planner Section -->
+    <section id="planner" class="section">
+      <h2>Plan Your Study</h2>
+      <form id="plannerForm">
+        <label for="course">Choose Department:</label>
+        <select id="course" onchange="loadSubjects()">
+          <option value="">--Select--</option>
+          <option value="Electrical">Electrical Engineering</option>
+          <option value="CS">Computer Science</option>
+          <option value="ECE">Electronics & Communication</option>
+        </select>
+
+        <label for="subject">Choose Subject:</label>
+        <select id="subject" onchange="loadTopics()"></select>
+
+        <label for="topic">Choose Topic:</label>
+        <select id="topic" onchange="showTopicDetails()"></select>
+
+        <div id="topicDetails" class="details-box">
+          <!-- Dynamic short notes, explanation, reference books will appear here -->
+        </div>
+
+        <label for="date">Select Date:</label>
+        <input type="date" id="date">
+
+        <label for="time">Select Time:</label>
+        <input type="time" id="time">
+
+        <label for="notes">Your Understanding:</label>
+        <textarea id="notes" placeholder="Write your notes here..."></textarea>
+
+        <label for="photoUpload">Upload Notebook Image:</label>
+        <input type="file" id="photoUpload" accept="image/*">
+
+        <button type="button" onclick="savePlanner()">Save Plan</button>
+      </form>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="uploads" class="section" style="display:none;">
+      <h2>Upload Study Materials</h2>
+      <label for="fileUpload">Upload PDFs:</label>
+      <input type="file" id="fileUpload" accept="application/pdf" multiple>
+      <button onclick="saveUploads()">Save Uploads</button>
+
+      <h3>Uploaded Files</h3>
+      <ul id="fileList" class="file-list"></ul>
+
+      <h3>Uploaded Photos</h3>
+      <ul id="photoList" class="photo-list"></ul>
+    </section>
+
+    <!-- Download Section -->
+    <section id="downloads" class="section" style="display:none;">
+      <h2>Saved Plans</h2>
+      <div id="savedPlans"></div>
+    </section>
+
+    <!-- Reminder Section -->
+    <section id="reminders" class="section" style="display:none;">
+      <h2>Daily Reminders</h2>
+      <p>Tasks scheduled will appear here. If not completed, you’ll get a reminder.</p>
+      <ul id="reminderList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Study Flow | Built for Students</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
